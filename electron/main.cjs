@@ -1,0 +1,11 @@
+const { app, BrowserWindow } = require('electron');
+const path = require('node:path');
+
+function createWindow() {
+  const win = new BrowserWindow({ width: 1280, height: 800, webPreferences: { contextIsolation: true } });
+  if (process.env.ELECTRON_DEV) win.loadURL('http://localhost:5173');
+  else win.loadFile(path.join(__dirname, '..', 'dist', 'index.html'));
+}
+
+app.whenReady().then(createWindow);
+app.on('window-all-closed', () => app.quit());
