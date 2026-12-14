@@ -1,0 +1,7 @@
+Lease Scout - a tracker for your rental search.
+
+Keep every home you are considering in one place: rent, fees, showings, application status, documents and lease offers. Compare homes by estimated true monthly cost and see upcoming deadlines.
+
+Planned for the first release (not all features are available yet): listing cards, cost comparison, showing and deadline reminders, document checklists, move-date gap check, and JSON/CSV export.
+
+Figures are estimates based on what you enter. Lease Scout does not provide legal or financial advice. No ads, no tracking.

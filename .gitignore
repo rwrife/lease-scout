@@ -1,0 +1,11 @@
+node_modules/
+dist/
+release/
+out/
+android/app/build/
+android/.gradle/
+.worktrees/
+*.log
+.env
+*.keystore
+*.jks
