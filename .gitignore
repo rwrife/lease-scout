@@ -9,3 +9,6 @@ android/.gradle/
 .env
 *.keystore
 *.jks
+
+e2e-screenshots/
+test-results/

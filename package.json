@@ -10,7 +10,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "lint": "eslint .",
-    "test": "vitest run",
+    "test": "vitest run --exclude e2e --exclude .worktrees",
+    "test:e2e": "playwright test",
     "electron:dev": "concurrently -k \"vite\" \"wait-on http://localhost:5173 && cross-env ELECTRON_DEV=1 electron .\"",
     "electron:build": "npm run build && electron-builder --win"
   },
@@ -32,6 +33,7 @@
   "devDependencies": {
     "@capacitor/cli": "^9.1.0",
     "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.66.0-beta-1796839929000",
     "@types/node": "^22.0.0",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
@@ -50,6 +52,7 @@
   },
   "dependencies": {
     "@capacitor/android": "^9.1.0",
+    "@capacitor/app": "^9.0.2",
     "@capacitor/core": "^9.1.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
