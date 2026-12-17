@@ -4,5 +4,5 @@
     "moduleResolution": "Bundler", "jsx": "react-jsx", "strict": true, "skipLibCheck": true,
     "noEmit": true, "isolatedModules": true, "types": ["vitest/globals", "node"]
   },
-  "include": ["src"]
+  "include": ["src", "e2e", "playwright.config.ts"]
 }
