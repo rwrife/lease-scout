@@ -5,12 +5,13 @@ import { useIsMobile } from './ui/useIsMobile';
 import { ListingList } from './ui/ListingList';
 import { ListingDetail } from './ui/ListingDetail';
 import { ListingForm } from './ui/ListingForm';
+import { CompareView } from './ui/CompareView';
 import './ui/app.css';
 
-type Mode = { kind: 'view' } | { kind: 'add' } | { kind: 'edit'; id: string };
+type Mode = { kind: 'view' } | { kind: 'compare' } | { kind: 'add' } | { kind: 'edit'; id: string };
 
 export function App() {
-  const { listings, ready, save, remove } = useListings();
+  const { listings, offers, settings, ready, save, remove, saveOffer, saveSettings } = useListings();
   const mobile = useIsMobile();
   const [selectedId, setSelectedId] = useState<string>();
   const [mode, setMode] = useState<Mode>({ kind: 'view' });
@@ -67,7 +68,8 @@ export function App() {
       onDelete={() => { void remove(selected.id); setSelectedId(undefined); }}
     />
   );
-  const main = form || detail || <p className="empty">Select a listing or add a new one (Ctrl+N).</p>;
+  const compare = mode.kind === 'compare' && <CompareView listings={listings} offers={offers} settings={settings} onSettings={(s) => void saveSettings(s)} onAddOffer={(o) => void saveOffer(o)} />;
+  const main = compare || form || detail || <p className="empty">Select a listing or add a new one (Ctrl+N).</p>;
 
   if (!ready) return <p className="empty">Loading…</p>;
 
@@ -84,6 +86,7 @@ export function App() {
         <nav className="bottomnav" aria-label="Primary">
           <button aria-current={onList ? 'page' : undefined} onClick={() => { setMode({ kind: 'view' }); setSelectedId(undefined); }}>Listings</button>
           <button onClick={() => setMode({ kind: 'add' })}>Add</button>
+          <button onClick={() => { setSelectedId(undefined); setMode({ kind: 'compare' }); }}>Compare</button>
         </nav>
       </div>
     );
@@ -93,6 +96,7 @@ export function App() {
     <div className="shell desktop" onClick={() => setMenu(undefined)}>
       <header className="titlebar">
         <h1>Lease Scout</h1>
+        <button onClick={() => setMode({ kind: 'compare' })}>Compare</button>
         <button className="primary" onClick={() => setMode({ kind: 'add' })} title="Ctrl+N">Add listing</button>
       </header>
       <div className="panes">
