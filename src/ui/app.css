@@ -31,3 +31,11 @@ dd { margin: 0; }
 .bottomnav { display: flex; background: #fff; border-top: 1px solid #ddd; padding-bottom: env(safe-area-inset-bottom); }
 .bottomnav button { flex: 1; border: 0; border-radius: 0; min-height: 3.5rem; }
 .bottomnav button[aria-current='page'] { color: var(--accent); font-weight: 600; }
+.banner { background: #fff4d6; border: 1px solid #e0b73a; padding: .6rem .9rem; border-radius: 6px; }
+.check { display: block; padding: .35rem 0; }
+fieldset { border: 1px solid #ddd; border-radius: 6px; margin: .75rem 0; }
+.dates { display: flex; gap: 1rem; flex-wrap: wrap; }
+.dates label { display: flex; flex-direction: column; gap: .25rem; }
+table { border-collapse: collapse; width: 100%; max-width: 44rem; margin: .75rem 0; }
+th, td { text-align: left; padding: .4rem .6rem; border-bottom: 1px solid #ddd; }
+caption { text-align: left; color: #555; padding-bottom: .4rem; font-size: .9rem; }

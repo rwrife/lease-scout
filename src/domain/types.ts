@@ -16,6 +16,7 @@ export interface Costs {
 }
 
 export interface LeaseOffer extends Costs {
+  listingId?: string;
   id: string;
   termMonths: number;
   /** Months of free rent granted across the term. */
