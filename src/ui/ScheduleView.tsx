@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { notifyState, requestNotify, showNotice, type NotifyState } from './notify';
 import {
-  buildDeadlines, overdue, upcoming, toIcs, DEFAULT_TEMPLATES, stepsFromTemplate,
+  buildDeadlines, dueForReminder, overdue, upcoming, toIcs, DEFAULT_TEMPLATES, stepsFromTemplate,
   type ApplicationStep, type Listing, type Showing,
 } from '../domain';
 
@@ -27,8 +28,22 @@ export function ScheduleView({ listings, showings, steps, onSaveShowing, onRemov
   const [stepTitle, setStepTitle] = useState('');
   const [due, setDue] = useState('');
   const [templateId, setTemplateId] = useState(DEFAULT_TEMPLATES[0].id);
+  const [perm, setPerm] = useState<NotifyState>(notifyState());
+  const notified = useRef(new Set<string>());
   const now = new Date();
   const all = buildDeadlines(showings, steps, listings);
+  useEffect(() => {
+    if (perm !== 'granted') return;
+    const tick = () => {
+      for (const d of dueForReminder(buildDeadlines(showings, steps, listings), new Date(), notified.current)) {
+        notified.current.add(d.id);
+        showNotice('Lease Scout', `${d.title} at ${new Date(d.at).toLocaleTimeString()}`);
+      }
+    };
+    tick();
+    const h = setInterval(tick, 60_000);
+    return () => clearInterval(h);
+  }, [perm, showings, steps, listings]);
   const late = overdue(all, now);
   const soon = upcoming(all, now);
   const addr = (id: string) => listings.find((l) => l.id === id)?.address ?? 'Unknown listing';
@@ -75,6 +90,13 @@ export function ScheduleView({ listings, showings, steps, onSaveShowing, onRemov
           const t = DEFAULT_TEMPLATES.find((x) => x.id === templateId)!;
           stepsFromTemplate(t, listingId, () => crypto.randomUUID()).forEach(onSaveStep);
         }}>Add checklist to listing</button>
+      </div>
+
+      <div className="row">
+        {perm === 'granted' && <span>Reminders on (1 hour before, while the app is open).</span>}
+        {perm === 'denied' && <span>Notifications are blocked; deadlines still appear in the list below.</span>}
+        {perm === 'unsupported' && <span>Notifications are not available here; use the list below or export to your calendar.</span>}
+        {perm === 'default' && <button onClick={() => void requestNotify().then(setPerm)}>Enable reminders</button>}
       </div>
 
       {late.length > 0 && (
