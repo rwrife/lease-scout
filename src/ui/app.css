@@ -39,3 +39,6 @@ fieldset { border: 1px solid #ddd; border-radius: 6px; margin: .75rem 0; }
 table { border-collapse: collapse; width: 100%; max-width: 44rem; margin: .75rem 0; }
 th, td { text-align: left; padding: .4rem .6rem; border-bottom: 1px solid #ddd; }
 caption { text-align: left; color: #555; padding-bottom: .4rem; font-size: .9rem; }
+
+:root[data-theme='dark'] { color: #e8e8ee; background: #16161a; }
+:root[data-theme='dark'] input, :root[data-theme='dark'] select, :root[data-theme='dark'] button { background: #24242b; color: #e8e8ee; border: 1px solid #44444f; }
