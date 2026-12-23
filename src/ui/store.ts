@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import type { ApplicationStep, LeaseOffer, Listing, Showing } from '../domain';
-import { IndexedDbRepository, MemoryRepository, type Repository, type SearchSettings } from '../storage';
+import { exportSnapshot, exportJson, importJson, listingsToCsv, IndexedDbRepository, MemoryRepository, type Repository, type SearchSettings } from '../storage';
 
 async function openRepo(): Promise<Repository> {
   try {
@@ -67,5 +67,13 @@ export function useListings() {
     await repo.current!.saveSettings(s);
     setSettings(s);
   }, []);
-  return { listings, offers, showings, steps, settings, ready, save, remove, saveOffer, saveSettings, saveShowing, removeShowing, saveStep, removeStep };
+  const exportData = useCallback(async (format: 'json' | 'csv') => {
+    const snap = await exportSnapshot(repo.current!);
+    return format === 'json' ? exportJson(snap) : listingsToCsv(snap);
+  }, []);
+  const importData = useCallback(async (json: string) => {
+    await importJson(repo.current!, json);
+    window.location.reload();
+  }, []);
+  return { exportData, importData, listings, offers, showings, steps, settings, ready, save, remove, saveOffer, saveSettings, saveShowing, removeShowing, saveStep, removeStep };
 }
