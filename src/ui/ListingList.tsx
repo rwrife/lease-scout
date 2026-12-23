@@ -1,3 +1,4 @@
+import { money } from './money';
 import type { Listing } from '../domain';
 
 export function ListingList({ listings, selectedId, onSelect, onContext }: {
@@ -17,7 +18,7 @@ export function ListingList({ listings, selectedId, onSelect, onContext }: {
             onContextMenu={(e) => { if (onContext) { e.preventDefault(); onContext(l.id, e.clientX, e.clientY); } }}
           >
             <strong>{l.address}</strong>
-            <span>${l.rent}/mo · {l.status}</span>
+            <span>{money(l.rent)}/mo · {l.status}</span>
           </button>
         </li>
       ))}
