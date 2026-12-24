@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { CURRENCIES, currency } from './money';
 
 function save(name: string, text: string, type: string) {
   const url = URL.createObjectURL(new Blob([text], { type }));
@@ -12,6 +13,7 @@ export function SettingsView({ onExport, onImport }: {
   onImport: (json: string) => Promise<void>;
 }) {
   const [theme, setTheme] = useState(localStorage.getItem('theme') ?? 'light');
+  const [cur, setCur] = useState(currency());
   const [error, setError] = useState('');
   return (
     <section className="detail" aria-label="Settings">
@@ -26,6 +28,12 @@ export function SettingsView({ onExport, onImport }: {
           <option value="dark">Dark</option>
         </select>
       </label>
+      <label>Currency symbol
+        <select value={cur} onChange={(e) => { setCur(e.target.value); localStorage.setItem('currency', e.target.value); }}>
+          {CURRENCIES.map((c) => <option key={c} value={c}>{c}</option>)}
+        </select>
+      </label>
+      <p>Symbol only; amounts are shown as you entered them.</p>
       <h3>Your data</h3>
       <p>Everything is stored on this device only.</p>
       <div className="row">

@@ -1,3 +1,4 @@
+import { money } from './money';
 import { useState } from 'react';
 import { compareRows, moveGap, MAX_COMPARE, type LeaseOffer, type Listing } from '../domain';
 import type { SearchSettings } from '../storage';
@@ -48,7 +49,7 @@ export function CompareView({ listings, offers, settings, onSettings, onAddOffer
         <table>
           <caption>Sorted by estimated true monthly cost (estimates from your entries)</caption>
           <thead><tr><th>Listing</th><th>Terms</th><th>Rent</th><th>Est. true monthly</th></tr></thead>
-          <tbody>{rows.map((r) => (<tr key={r.key}><td>{r.address}</td><td>{r.label}</td><td>${r.rent}</td><td>${r.trueMonthly}</td></tr>))}</tbody>
+          <tbody>{rows.map((r) => (<tr key={r.key}><td>{r.address}</td><td>{r.label}</td><td>{money(r.rent)}</td><td>{money(r.trueMonthly)}</td></tr>))}</tbody>
         </table>
       )}
       {listings.length > 0 && (

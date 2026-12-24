@@ -1,3 +1,4 @@
+import { money } from './money';
 import { allowedTransitions, trueMonthlyCost, type Listing, type ListingStatus } from '../domain';
 
 export function ListingDetail({ listing, onStatus, onEdit, onDelete }: {
@@ -12,8 +13,8 @@ export function ListingDetail({ listing, onStatus, onEdit, onDelete }: {
       <h2>{listing.address}</h2>
       <p><span className={`badge ${listing.status}`}>{listing.status}</span></p>
       <dl>
-        <dt>Rent</dt><dd>${listing.rent}/mo</dd>
-        <dt>Estimated true monthly cost</dt><dd>${trueMonthlyCost(listing)}/mo (estimate from your entries)</dd>
+        <dt>Rent</dt><dd>{money(listing.rent)}/mo</dd>
+        <dt>Estimated true monthly cost</dt><dd>{money(trueMonthlyCost(listing))}/mo (estimate from your entries)</dd>
         <dt>Lease term</dt><dd>{listing.termMonths} months</dd>
         {listing.notes && (<><dt>Notes</dt><dd>{listing.notes}</dd></>)}
       </dl>
