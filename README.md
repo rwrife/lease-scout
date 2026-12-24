@@ -25,13 +25,35 @@ A rental hunt runs across listing sites, email threads, text messages and notes.
 4. Tick off the per-listing document checklist (ID, pay stubs, references).
 5. Compare shortlisted homes, pick one, export a summary.
 
-## MVP features
-- Listing cards with status pipeline and notes
-- True-monthly-cost calculator and side-by-side compare
-- Showing and deadline list with local reminders
-- Document checklist templates, reusable across listings
-- Move-date gap check (current lease end vs new move-in)
-- JSON/CSV export and import
+## Features
+- Listing cards with a status pipeline (interested → contacted → showing → toured → applied → approved → signed) and notes
+- True-monthly-cost estimate (rent, fees, utilities, parking, pet, amortized one-time fees, free months)
+- Compare view with lease-term offers, plus a move-date gap/overlap banner (current lease end vs target move-in)
+- Schedule: showings, dated deadlines, overdue banner, reusable application checklist, .ics calendar export
+- Reminders one hour before a showing or deadline via desktop notifications while the app is open (not yet on Android)
+- Settings: light/dark theme, currency symbol, JSON/CSV export and JSON import
+- Windows desktop (Electron) and Android (Capacitor) from one codebase; all data stays on your device
+
+## Quickstart
+Windows installer: download `Lease Scout Setup *.exe` from the [Releases page](../../releases) (available once v0.1.0 is published), run it, and open Lease Scout.
+
+From source (Node.js 22+):
+```
+npm install
+npm run dev            # opens the app in your browser at http://localhost:5173
+npm run electron:dev   # desktop shell
+npm run electron:build # packaged Windows installer in release/
+```
+
+### First use
+1. Click **Add listing** (or press Ctrl+N), enter the address, rent and any fees, and save.
+2. Open the listing and use the **Mark ...** buttons to move it through the pipeline.
+3. Add two or more listings, then open **Compare** to see them ranked by true monthly cost; set your lease end and move-in dates there to check for a gap.
+4. Open **Schedule** to add showings and deadlines, add the application checklist, and enable reminders.
+5. Open **Settings** to change theme or currency and to export a backup.
+
+## Screenshots
+Coming with the v0.1.0 release.
 
 ## Non-goals
 - No listing scraping or marketplace; no landlord/property-management features.
@@ -41,17 +63,8 @@ A rental hunt runs across listing sites, email threads, text messages and notes.
 ## Privacy, permissions, data
 Data lives in a local store on the device (SQLite/IndexedDB). No account is required. Optional permission: notifications for reminders. Files attached to a checklist are referenced, not uploaded. Export/backup is a JSON file the user controls.
 
-## Status and milestones
-Scaffold only: documentation and backlog. See [PLAN.md](PLAN.md) and the GitHub issues. Nothing is built or released yet.
-
-## Development quickstart (planned)
-```
-npm install
-npm run lint && npm test
-npm run dev          # web UI
-npm run electron:dev # desktop shell
-npm run build:win    # packaged Windows build
-```
+## Status
+MVP in progress; see [PLAN.md](PLAN.md) and the GitHub issues.
 
 ## Idea origin
 Owner notes, December 2026 (a housing search generating many open loops), cross-checked with a store scan of Google Play House & Home (renter-side tracking is thin; LeasePocket-style apps target landlords). Angle: novel variation - flips the landlord tracker to the renter.
