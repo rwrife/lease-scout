@@ -53,7 +53,11 @@ npm run electron:build # packaged Windows installer in release/
 5. Open **Settings** to change theme or currency and to export a backup.
 
 ## Screenshots
-Coming with the v0.1.0 release.
+Captured from the running web build (desktop layout, 1280x800) with `scripts/screenshots.mjs`.
+
+![Listings](docs/screenshots/listings.png)
+![Compare view with move-date gap](docs/screenshots/compare.png)
+![Schedule and checklist](docs/screenshots/schedule.png)
 
 ## Non-goals
 - No listing scraping or marketplace; no landlord/property-management features.
