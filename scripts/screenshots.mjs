@@ -1,6 +1,7 @@
 // Captures README screenshots from the running web build. Usage: npm run dev, then node scripts/screenshots.mjs
 import { chromium } from '@playwright/test';
 
+// eslint-disable-next-line no-undef
 const url = process.env.APP_URL ?? 'http://localhost:5173';
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
